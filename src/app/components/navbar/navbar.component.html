@@ -4,11 +4,18 @@
     <button class="nav-toggle" [class.active]="menuOpen" (click)="toggleMenu()" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
-    <ul class="nav-links" [class.active]="menuOpen">
+    <ul class="nav-links gap-2" [class.active]="menuOpen">
       <li *ngFor="let link of navLinks">
         <a [class.active]="activeSection === link.href.replace('#','')" (click)="scrollTo(link.href)">{{link.label}}</a>
       </li>
       <li><a class="nav-cta" (click)="scrollTo('#contact')">Hire Me</a></li>
+      <li><a class="nav-resume " href="/resume.pdf" download="RohanKadian_FullStackDeveloper.pdf">&#8681; Download Resume</a></li>
+      <li>
+        <button class="theme-toggle" (click)="toggleTheme()" [attr.aria-label]="isDark ? 'Switch to light theme' : 'Switch to dark theme'">
+          <span *ngIf="isDark">☀️</span>
+          <span *ngIf="!isDark">🌙</span>
+        </button>
+      </li>
     </ul>
   </div>
 </nav>

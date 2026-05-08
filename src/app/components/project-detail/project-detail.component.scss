@@ -44,9 +44,9 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #94a3b8;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
   font-size: 1rem;
   cursor: pointer;
   display: flex;
@@ -67,10 +67,10 @@
 .detail-header {
   padding: 2.5rem 2.5rem 2rem;
   background: linear-gradient(135deg,
-    rgba(99, 102, 241, 0.1) 0%,
-    rgba(6, 182, 212, 0.06) 50%,
-    rgba(168, 85, 247, 0.06) 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    rgba(99, 102, 241, 0.08) 0%,
+    rgba(6, 182, 212, 0.05) 50%,
+    rgba(168, 85, 247, 0.05) 100%);
+  border-bottom: 1px solid var(--border);
 }
 
 .detail-title-row {
@@ -116,14 +116,14 @@
 .detail-title-text h2 {
   font-size: clamp(1.2rem, 2.5vw, 1.6rem);
   font-weight: 800;
-  color: #f1f5f9;
+  color: var(--text-heading);
   line-height: 1.25;
   margin-bottom: 6px;
 }
 
 .detail-client {
   font-size: 0.88rem;
-  color: #818cf8;
+  color: var(--primary-light);
   font-weight: 600;
 
   i { margin-right: 6px; font-size: 0.75rem; }
@@ -131,7 +131,7 @@
 
 .detail-overview {
   font-size: 0.95rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   line-height: 1.75;
   margin-bottom: 1.5rem;
 }
@@ -147,8 +147,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 16px;
   flex: 1;
@@ -173,13 +173,13 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.6px;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .meta-value {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #e2e8f0;
+  color: var(--text);
 }
 
 /* ── Body ────────────────────────────────────────────────────── */
@@ -215,8 +215,8 @@
 }
 
 .metric-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 1.25rem;
   text-align: center;
@@ -250,7 +250,7 @@
 .metric-value {
   font-size: 1.8rem;
   font-weight: 900;
-  color: #f1f5f9;
+  color: var(--text-heading);
   font-family: 'Inter', sans-serif;
   line-height: 1;
   margin-bottom: 4px;
@@ -260,13 +260,13 @@
 .metric-label {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #cbd5e1;
+  color: var(--text);
   margin-bottom: 4px;
 }
 
 .metric-sub {
   font-size: 0.72rem;
-  color: #64748b;
+  color: var(--text-muted);
   line-height: 1.4;
 }
 
@@ -278,8 +278,8 @@
 }
 
 .arch-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 1.25rem 1.5rem;
   animation: fadeScaleIn 0.4s ease both;
@@ -302,24 +302,24 @@
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: linear-gradient(135deg, rgba(99,102,241,0.25), rgba(6,182,212,0.2));
+  background: var(--primary-glow);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.9rem;
-  color: #818cf8;
+  color: var(--primary);
   flex-shrink: 0;
 }
 
 .arch-layer {
   font-size: 0.9rem;
   font-weight: 700;
-  color: #e2e8f0;
+  color: var(--text);
 }
 
 .arch-desc {
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   line-height: 1.7;
   margin-bottom: 0.75rem;
 }
@@ -331,12 +331,12 @@
 
   span {
     font-size: 0.7rem;
-    color: #06b6d4;
-    background: rgba(6, 182, 212, 0.1);
+    color: var(--primary);
+    background: var(--primary-glow);
     padding: 3px 9px;
     border-radius: 999px;
     font-family: 'Fira Code', monospace;
-    border: 1px solid rgba(6, 182, 212, 0.2);
+    border: 1px solid var(--border);
   }
 }
 
@@ -375,7 +375,7 @@
   h4 {
     font-size: 0.95rem;
     font-weight: 700;
-    color: #e2e8f0;
+    color: var(--text);
     margin-bottom: 0.75rem;
   }
 }
@@ -403,7 +403,7 @@
 
   p {
     font-size: 0.83rem;
-    color: #94a3b8;
+    color: var(--text-muted);
     line-height: 1.65;
     margin: 0;
   }
@@ -427,7 +427,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #475569;
+  color: var(--text-muted);
   font-size: 0.9rem;
   flex-shrink: 0;
   padding-top: 0.5rem;
@@ -442,16 +442,16 @@
   span {
     font-family: 'Fira Code', monospace;
     font-size: 0.78rem;
-    color: #818cf8;
-    background: rgba(99, 102, 241, 0.1);
-    border: 1px solid rgba(99, 102, 241, 0.22);
+    color: var(--primary);
+    background: var(--primary-glow);
+    border: 1px solid var(--border);
     padding: 5px 12px;
     border-radius: 999px;
     transition: background 0.2s, color 0.2s;
 
     &:hover {
-      background: rgba(99, 102, 241, 0.2);
-      color: #a5b4fc;
+      background: var(--primary-glow);
+      color: var(--primary-dark);
     }
   }
 }

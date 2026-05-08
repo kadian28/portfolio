@@ -14,38 +14,55 @@ import { FooterComponent } from './components/footer/footer.component';
   selector: 'app-root',
   standalone: true,
   imports: [
-    NavbarComponent, HeroComponent, AboutComponent, SkillsComponent,
-    ExperienceComponent, AiWorkflowComponent, ProjectsComponent,
-    EducationComponent, ContactComponent, FooterComponent
+    NavbarComponent,
+    HeroComponent,
+    AboutComponent,
+    SkillsComponent,
+    ExperienceComponent,
+    AiWorkflowComponent,
+    ProjectsComponent,
+    EducationComponent,
+    ContactComponent,
+    FooterComponent,
   ],
   template: `
     <app-navbar></app-navbar>
     <app-hero></app-hero>
-    <app-about></app-about>
-    <app-skills></app-skills>
-    <app-experience></app-experience>
-    <app-ai-workflow></app-ai-workflow>
     <app-projects></app-projects>
+        <app-experience></app-experience>
+    <app-skills></app-skills>
+    <app-ai-workflow></app-ai-workflow>
+    <app-about></app-about>
     <app-education></app-education>
     <app-contact></app-contact>
     <app-footer></app-footer>
   `,
-  styles: []
+  styles: [],
 })
 export class AppComponent implements AfterViewInit {
   ngAfterViewInit() {
     const observer = new IntersectionObserver(
-      (entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            observer.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' },
     );
     // Observe all .reveal elements after a tick to let Angular render
     setTimeout(() => {
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      document
+        .querySelectorAll('.reveal')
+        .forEach((el) => observer.observe(el));
     }, 100);
 
     // Re-observe on route/view changes using MutationObserver
     const mutObs = new MutationObserver(() => {
-      document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+      document
+        .querySelectorAll('.reveal:not(.visible)')
+        .forEach((el) => observer.observe(el));
     });
     mutObs.observe(document.body, { childList: true, subtree: true });
   }
