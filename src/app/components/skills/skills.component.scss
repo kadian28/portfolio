@@ -1,0 +1,27 @@
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.skill-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 32px 24px; transition: var(--transition); position: relative; overflow: hidden;
+  &::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--gradient-1); transform: scaleX(0); transform-origin: left; transition: var(--transition);
+  }
+  &:hover { border-color: var(--primary); transform: translateY(-6px) scale(1.02); box-shadow: 0 20px 40px rgba(99,102,241,0.12); &::before { transform: scaleX(1); } }
+}
+.skill-icon {
+  width: 52px; height: 52px; display: flex; align-items: center; justify-content: center;
+  background: var(--primary-glow); border-radius: var(--radius-sm);
+  font-size: 1.3rem; color: var(--primary-light); margin-bottom: 16px;
+  animation: float 4s ease-in-out infinite;
+}
+.skill-card:nth-child(2) .skill-icon { animation-delay: 0.5s; }
+.skill-card:nth-child(3) .skill-icon { animation-delay: 1s; }
+.skill-card:nth-child(4) .skill-icon { animation-delay: 1.5s; }
+.skill-card:nth-child(5) .skill-icon { animation-delay: 2s; }
+.skill-card:nth-child(6) .skill-icon { animation-delay: 2.5s; }
+.skill-card:nth-child(7) .skill-icon { animation-delay: 3s; }
+.skill-card:nth-child(8) .skill-icon { animation-delay: 3.5s; }
+h3 { font-size: 1.05rem; font-weight: 700; color: var(--text-heading); margin-bottom: 16px; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 1100px) { .skills-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .skills-grid { grid-template-columns: 1fr; } }

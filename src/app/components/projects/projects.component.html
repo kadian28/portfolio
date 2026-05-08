@@ -1,0 +1,40 @@
+<section class="section" id="projects">
+  <div class="container">
+    <h2 class="section-title reveal">Featured Projects</h2>
+    <p class="section-subtitle reveal">Enterprise-scale applications built with modern architecture, AI tooling, and production-grade practices.</p>
+    <div class="projects-list">
+      <div *ngFor="let project of projects" class="project-card reveal" [class.featured]="project.featured" [class.clickable]="!!project.detail">
+        <div class="project-card-inner">
+          <div class="project-left">
+            <div class="project-top">
+              <div class="project-icon"><i [class]="project.icon"></i></div>
+              <span class="project-badge" *ngIf="project.badge">{{project.badge}}</span>
+            </div>
+            <h3>{{project.title}}</h3>
+            <p class="project-client"><i class="fas fa-building"></i> {{project.client}}</p>
+            <p class="project-desc">{{project.description}}</p>
+            <div class="project-tech">
+              <span *ngFor="let t of project.tech">{{t}}</span>
+            </div>
+            <button *ngIf="project.detail" class="view-detail-btn" (click)="openDetail(project)">
+              <i class="fas fa-expand-alt"></i> View Case Study
+            </button>
+          </div>
+          <div class="project-right">
+            <h4>Key Highlights</h4>
+            <ul>
+              <li *ngFor="let h of project.highlights" [innerHTML]="h"></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Project Detail Modal -->
+<app-project-detail
+  *ngIf="selectedProject"
+  [project]="selectedProject"
+  (closed)="closeDetail()">
+</app-project-detail>

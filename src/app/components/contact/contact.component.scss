@@ -1,0 +1,5 @@
+.contact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 900px; margin: 0 auto 48px; }
+.contact-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 20px; text-align: center; transition: var(--transition); display: block; &:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: var(--shadow-lg); } i { font-size: 1.8rem; color: var(--primary-light); margin-bottom: 12px; display: block; } h3 { font-size: 0.95rem; font-weight: 600; color: var(--text-heading); margin-bottom: 6px; } p { font-size: 0.85rem; color: var(--text-muted); word-break: break-all; } }
+.contact-cta { text-align: center; }
+@media (max-width: 768px) { .contact-grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 480px) { .contact-grid { grid-template-columns: 1fr; } }

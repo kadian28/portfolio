@@ -1,0 +1,135 @@
+<div class="detail-backdrop" [class.visible]="isVisible" (click)="onBackdropClick($event)">
+  <div class="detail-panel" [class.visible]="isVisible">
+
+    <!-- Close -->
+    <button class="detail-close" (click)="close()" aria-label="Close">
+      <i class="fas fa-times"></i>
+    </button>
+
+    <!-- ── HEADER ─────────────────────────────────────── -->
+    <div class="detail-header">
+      <div class="detail-title-row">
+        <div class="detail-icon"><i [class]="project.icon"></i></div>
+        <div class="detail-title-text">
+          <span class="detail-badge" *ngIf="project.badge">{{project.badge}}</span>
+          <h2>{{project.title}}</h2>
+          <p class="detail-client"><i class="fas fa-building"></i> {{project.client}}</p>
+        </div>
+      </div>
+      <p class="detail-overview">{{project.description}}</p>
+
+      <div class="detail-meta" *ngIf="detail">
+        <div class="meta-item">
+          <i class="fas fa-user-tie"></i>
+          <div>
+            <span class="meta-label">Role</span>
+            <span class="meta-value">{{detail.role}}</span>
+          </div>
+        </div>
+        <div class="meta-item">
+          <i class="fas fa-calendar-alt"></i>
+          <div>
+            <span class="meta-label">Timeline</span>
+            <span class="meta-value">{{detail.timeline}}</span>
+          </div>
+        </div>
+        <div class="meta-item">
+          <i class="fas fa-users"></i>
+          <div>
+            <span class="meta-label">Team Size</span>
+            <span class="meta-value">{{detail.teamSize}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── BODY ──────────────────────────────────────── -->
+    <div class="detail-body" *ngIf="detail">
+
+      <!-- Performance Metrics -->
+      <div class="detail-section">
+        <h3 class="section-label">
+          <i class="fas fa-chart-line"></i> Performance Impact
+        </h3>
+        <div class="metrics-grid">
+          <div *ngFor="let m of detail.metrics; let i = index"
+               class="metric-card"
+               [style.animation-delay]="(i * 80) + 'ms'">
+            <div class="metric-icon-wrap" [style.background]="m.color">
+              <i [class]="m.icon"></i>
+            </div>
+            <div class="metric-value">{{displayedValues[i] || '0'}}</div>
+            <div class="metric-label">{{m.label}}</div>
+            <div class="metric-sub">{{m.sub}}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Architecture -->
+      <div class="detail-section">
+        <h3 class="section-label">
+          <i class="fas fa-layer-group"></i> Architecture Breakdown
+        </h3>
+        <div class="arch-grid">
+          <div *ngFor="let a of detail.architecture; let i = index"
+               class="arch-card"
+               [style.animation-delay]="(i * 80) + 'ms'">
+            <div class="arch-header">
+              <div class="arch-icon"><i [class]="a.icon"></i></div>
+              <span class="arch-layer">{{a.layer}}</span>
+            </div>
+            <p class="arch-desc">{{a.description}}</p>
+            <div class="arch-tech">
+              <span *ngFor="let t of a.tech">{{t}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Challenges & Solutions -->
+      <div class="detail-section">
+        <h3 class="section-label">
+          <i class="fas fa-puzzle-piece"></i> Challenges &amp; Solutions
+        </h3>
+        <div class="challenges-list">
+          <div *ngFor="let c of detail.challenges; let i = index"
+               class="challenge-item"
+               [style.animation-delay]="(i * 100) + 'ms'">
+            <div class="challenge-num">{{i + 1}}</div>
+            <div class="challenge-content">
+              <h4>{{c.title}}</h4>
+              <div class="challenge-cols">
+                <div class="challenge-box problem">
+                  <span class="box-label">
+                    <i class="fas fa-exclamation-triangle"></i> Challenge
+                  </span>
+                  <p>{{c.problem}}</p>
+                </div>
+                <div class="challenge-arrow">
+                  <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="challenge-box solution">
+                  <span class="box-label">
+                    <i class="fas fa-check-circle"></i> Solution
+                  </span>
+                  <p>{{c.solution}}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Tech Stack -->
+      <div class="detail-section">
+        <h3 class="section-label">
+          <i class="fas fa-tools"></i> Full Tech Stack
+        </h3>
+        <div class="tech-tags">
+          <span *ngFor="let t of project.tech">{{t}}</span>
+        </div>
+      </div>
+
+    </div><!-- /detail-body -->
+  </div><!-- /detail-panel -->
+</div>

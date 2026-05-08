@@ -1,0 +1,23 @@
+<section class="section" id="contact">
+  <div class="container">
+    <h2 class="section-title reveal">Get In Touch</h2>
+    <p class="section-subtitle reveal">Open to new opportunities, exciting projects, or just a good tech conversation.</p>
+    <div class="contact-grid reveal">
+      <ng-container *ngFor="let c of contacts">
+        <a *ngIf="c.href" [href]="c.href" [target]="c.href.startsWith('http') ? '_blank' : '_self'" [rel]="c.href.startsWith('http') ? 'noopener' : ''" class="contact-card">
+          <i [class]="c.icon"></i>
+          <h3>{{c.label}}</h3>
+          <p>{{c.value}}</p>
+        </a>
+        <div *ngIf="!c.href" class="contact-card">
+          <i [class]="c.icon"></i>
+          <h3>{{c.label}}</h3>
+          <p>{{c.value}}</p>
+        </div>
+      </ng-container>
+    </div>
+    <div class="contact-cta reveal">
+      <a href="mailto:rohankadian28@gmail.com" class="btn btn-primary btn-lg"><i class="fas fa-paper-plane"></i> Say Hello</a>
+    </div>
+  </div>
+</section>

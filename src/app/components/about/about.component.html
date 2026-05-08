@@ -1,0 +1,24 @@
+<section class="section" id="about">
+  <div class="container">
+    <h2 class="section-title reveal">About Me</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a <strong>Full Stack Developer</strong> specializing in the <strong>MEAN stack</strong> — MongoDB, Express.js, Angular 19, and Node.js. Over 3+ years I've delivered high-impact enterprise applications across telecom and utility sectors.</p>
+        <p>I'm a strong advocate of <strong>AI-assisted development</strong> — using <strong>GitHub Copilot, ChatGPT, Claude &amp; Cursor AI</strong> to write better code faster, automate repetitive tasks, and accelerate debugging. I believe the future is <strong>human + AI collaboration</strong>.</p>
+        <p>Most recently, I architected a <strong>multi-portal MDM platform</strong> in an <strong>Nx 20 monorepo</strong> using Angular 19 Standalone Components, NgRx Signals, PrimeNG, Firebase, and Azure Pipelines CI/CD — serving 3 distinct user roles at enterprise scale.</p>
+        <div class="about-highlights">
+          <div class="highlight-item"><i class="fas fa-check-circle"></i><span>Nx Monorepo Architecture</span></div>
+          <div class="highlight-item"><i class="fas fa-check-circle"></i><span>Signal-based State Management</span></div>
+          <div class="highlight-item"><i class="fas fa-check-circle"></i><span>AI-Driven Development</span></div>
+          <div class="highlight-item"><i class="fas fa-check-circle"></i><span>Azure Pipelines CI/CD</span></div>
+        </div>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-card" *ngFor="let stat of stats; let i = index">
+          <span class="stat-number">{{displayCounts[i]}}{{stat.suffix}}</span>
+          <span class="stat-label">{{stat.label}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

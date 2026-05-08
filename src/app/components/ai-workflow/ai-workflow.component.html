@@ -1,0 +1,17 @@
+<section class="section section-alt" id="ai-workflow">
+  <div class="container">
+    <h2 class="section-title reveal">AI-Powered Development Workflow</h2>
+    <p class="section-subtitle reveal">Integrating AI tools into every phase of the SDLC — writing code faster, catching bugs earlier, and shipping with confidence.</p>
+    <div class="ai-grid reveal-stagger">
+      <div class="ai-card reveal" *ngFor="let card of cards">
+        <div class="ai-card-number">{{card.number}}</div>
+        <div class="ai-icon"><i [class]="card.icon"></i></div>
+        <h3>{{card.title}}</h3>
+        <p>{{card.description}}</p>
+        <div class="ai-tools">
+          <span *ngFor="let tool of card.tools"><i [class]="tool.icon"></i> {{tool.label}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

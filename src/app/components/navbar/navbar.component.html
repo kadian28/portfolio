@@ -1,0 +1,14 @@
+<nav class="navbar" [class.scrolled]="scrolled">
+  <div class="nav-container">
+    <a class="nav-logo" (click)="scrollTo('#hero')" style="cursor:pointer">RK<span class="dot">.</span></a>
+    <button class="nav-toggle" [class.active]="menuOpen" (click)="toggleMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" [class.active]="menuOpen">
+      <li *ngFor="let link of navLinks">
+        <a [class.active]="activeSection === link.href.replace('#','')" (click)="scrollTo(link.href)">{{link.label}}</a>
+      </li>
+      <li><a class="nav-cta" (click)="scrollTo('#contact')">Hire Me</a></li>
+    </ul>
+  </div>
+</nav>

@@ -1,0 +1,15 @@
+<section class="section section-alt" id="skills">
+  <div class="container">
+    <h2 class="section-title reveal">Technical Skills</h2>
+    <p class="section-subtitle reveal">A battle-tested toolkit built across enterprise grid, utility, and telecom projects.</p>
+    <div class="skills-grid reveal-stagger">
+      <div class="skill-card reveal" *ngFor="let skill of skills">
+        <div class="skill-icon"><i [class]="skill.icon"></i></div>
+        <h3>{{skill.title}}</h3>
+        <div class="skill-tags">
+          <span class="tag" *ngFor="let tag of skill.tags">{{tag}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
